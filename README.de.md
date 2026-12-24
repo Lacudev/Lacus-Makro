@@ -1,11 +1,20 @@
-# Lacus Makro 0.0.5
+# Lacus Makro 0.1.0
 
 [English](README.md)
 
 Ein Windows-Makro für das Roblox-Spiel **Sol's RNG**. Fork von [MMacro](https://github.com/ManasAarohi1/MMacro)
 von Manas, komplett in Rust neu geschrieben, damit es auch auf schwachen PCs wenig Leistung braucht.
 
-**Lacudev** (Entwicklung), **Feffen94** (Tester). Original: Manas, @criticize., Cresqnt und Jirach1.
+**Lacudev** (Entwicklung), **Feffen94** und **möwin** (Tester). Original: Manas, @criticize., Cresqnt und Jirach1.
+
+## Neu in 0.1.0
+
+- Aktualisiert sich selbst von GitHub, nie während das Makro läuft. Abschaltbar unter Macro and core > Updates.
+- Jede Webhook-Nachricht verlinkt dieses Projekt.
+- Bug-Reports gehen auf Knopfdruck direkt an den Entwickler. Links, Passwörter, Webhooks und Accountnamen werden vorher
+  entfernt.
+- möwin ist neu bei den Testern.
+- Fischladen: beim Auswählen eines Tranks werden mehrere Stellen versucht und mehr vom Fenster gelesen.
 
 ## Neu in 0.0.5
 
@@ -26,12 +35,12 @@ von Manas, komplett in Rust neu geschrieben, damit es auch auf schwachen PCs wen
 - **Legacy accounts**: der alte Manager mit `.ROBLOSECURITY`-Cookies. Er ist aus, bis du ihn auf der Accounts-Seite
   einschaltest. Wer so ein Cookie bekommt, ist ohne Passwort im Account.
 - **Mehrere Webhooks gleichzeitig** (bis zu 25), jeder auf Wunsch nur für bestimmte Nachrichten, Accounts oder Biome.
-- **Fehlerberichte** werden nur als zip auf dem PC gespeichert, nichts wird verschickt.
+- **Fehlerberichte** werden nur verschickt, wenn du auf Send drückst. Selbst gebaute Versionen speichern sie nur als zip.
 
 ## Was es (noch) nicht gibt
 
 - Background mode (Roblox in einer eigenen Windows-Sitzung)
-- Auto-Updater und das Nachladen der Aura-Liste aus dem Internet. Eine neue `auras.json` kann in
+- Nachladen der Aura-Liste aus dem Internet. Eine neue `auras.json` kann in
   `%LOCALAPPDATA%\LacusMakro` gelegt werden.
 - Legacy: "Sign in with a browser" und "Open in a browser"
 

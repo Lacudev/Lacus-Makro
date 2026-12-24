@@ -1,5 +1,5 @@
 //! The page's buttons. Err = what to tell the user.
-use super::live::{self, ADDING, HOOK_TEST, REPORT, VIEW};
+use super::live::{self, ADDING, HOOK_TEST, VIEW};
 use super::settings;
 use crate::legacy::{accounts as ma, actions as act, admin, launch, tools, web, windows as lw};
 use crate::log::APP_DIR;
@@ -16,7 +16,7 @@ const ORIGINAL: &str = "https://github.com/ManasAarohi1/MMacro";
 const INVITE: &str = "https://discord.gg/oppression"; // Manas' server, linked in the credits
 
 pub const NAMES: &[&str] = &[
-    "start", "stop", "close", "open_folder", "open_link", "stats_view", "credits", "setup.check", "calibration", "calibrate", "show_point",
+    "start", "stop", "close", "open_folder", "open_link", "stats_view", "credits", "setup.check", "update.check", "calibration", "calibrate", "show_point",
     "reset_point", "hook_test", "discord.reveal", "hook_save", "hook_on", "hook_remove", "hook_move", "hook_row_test", "hooks_report",
     "account_main", "account_name", "account_link", "fishing.paths", "fishing.import_path", "fishing.clear_path", "items.info",
     "items.rewards", "clip_keys_capture", "profiles.names", "profiles.save", "profiles.load", "profiles.delete", "profiles.preset",
@@ -86,11 +86,13 @@ pub fn run(name: &str, a: &Value) -> Q {
             let to = match text(a, "to") {
                 "invite" => INVITE,
                 "original" => ORIGINAL,
-                _ => return Err("to is invite or original".into()),
+                "github" => crate::update::REPO,
+                _ => return Err("to is invite, original or github".into()),
             };
             io(win::shell_open(to))?;
             true.into()
         }
+        "update.check" => crate::update::check(true).into(),
         "stats_view" => stats_view(a)?,
         "credits" => credits(),
         "setup.check" => json!({"ocr": crate::ocr::available(), "english": crate::ocr::english(), "roblox": crate::game::roblox_window().is_some(),
@@ -212,8 +214,7 @@ pub fn run(name: &str, a: &Value) -> Q {
         "profiles.preset" => apply(&preset(text(a, "name")).ok_or("preset is Idle, Fishing or Eden")?, true)?,
         "report.make" => {
             let wrong = a["wrong"].as_str().ok_or("wrong is text")?;
-            let (state, said) = bugreport::make_and_show(wrong)?;
-            *REPORT.lock() = (state.into(), said.clone());
+            let (state, said) = bugreport::make_and_send(wrong, text(a, "who"))?;
             json!({"state": state, "text": said})
         }
         _ => return legacy(name, a),
@@ -472,7 +473,8 @@ fn picture(kind: &str, data: &[u8]) -> Value {
 fn credits() -> Value {
     json!({
         "maker": {"name": "Lacudev", "picture": "img/lacudev.webp", "what": "Developer of Lacus Makro"},
-        "testers": [{"name": "Feffen94", "picture": "img/feffen94.webp", "what": "Tester"}],
+        "testers": [{"name": "Feffen94", "picture": "img/feffen94.webp", "what": "Tester"},
+                    {"name": "möwin", "picture": "img/moewin.webp", "what": "Tester"}],
         "original": [
             {"name": "Manas", "picture": picture("png", include_bytes!("../../assets/axolotl.png")), "what": "Creator of MMacro", "link": "invite"},
             {"name": "@criticize.", "picture": picture("png", include_bytes!("../../assets/coteab.png")), "what": "Fishing logic, Coteab"},
@@ -581,7 +583,7 @@ fn rewards() -> Value {
 
 // ---------------------------------------------------------------- profiles
 /// Your own links, ids and PC are the same whatever you run.
-const KEEP: [&str; 6] = ["webhook_url", "private_server", "eden_ping", "pc_speed", "webhooks", "setup_done"];
+const KEEP: [&str; 7] = ["webhook_url", "private_server", "eden_ping", "pc_speed", "webhooks", "setup_done", "auto_update"];
 fn ours(k: &str) -> bool {
     !KEEP.contains(&k) && !["multi_", "bot_", "accounts_", "ui_"].iter().any(|p| k.starts_with(p))
 }

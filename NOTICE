@@ -1,4 +1,4 @@
-Lacus Makro 0.0.5 by Lacudev, tested by Feffen94.
+Lacus Makro 0.1.0 by Lacudev, tested by Feffen94 and möwin.
 
 Lacus Makro is a modified version of MMacro by Manas (https://github.com/ManasAarohi1/MMacro).
 It is not made, supported or endorsed by the makers of MMacro. Changed in December 2026:
@@ -6,8 +6,8 @@ It is not made, supported or endorsed by the makers of MMacro. Changed in Decemb
   - rewritten from Python to Rust
   - new account manager that finds the open Roblox windows by itself; MMacro's own one is kept as "Legacy accounts"
   - several webhooks at the same time
-  - Background mode, the auto updater, the browser sign-in and the live aura list are left out
-  - bug reports are saved on the PC instead of being sent
+  - Background mode, the browser sign-in and the live aura list are left out; own auto updater
+  - bug reports go to the maker of Lacus Makro, or stay on the PC in builds without a webhook for them
   - new look, opening, quick setup, name, version, logo and credits
 
 MMacro and Lacus Makro are under the GNU General Public License v3.0 (LICENSE).

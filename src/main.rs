@@ -46,6 +46,7 @@ mod sight;
 mod stats;
 mod turns;
 mod ui;
+mod update;
 mod webui;
 mod win;
 mod zip;
@@ -107,6 +108,11 @@ fn main() {
     }
     win::dpi_aware();
     keep_crashes();
+    if let [mode, pid] = args.as_slice() {
+        if mode == update::ARG {
+            update::after(pid.parse().unwrap_or(0));
+        }
+    }
     if let Some(why) = only_one() {
         win::message_box(discord::NAME, why, 0x40);
         return;
@@ -120,5 +126,6 @@ fn main() {
     app::init();
     note!("app", "started {}", app::device_line());
     bot::restart();
+    update::watch();
     webui::run()
 }

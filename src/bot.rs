@@ -140,7 +140,7 @@ fn rest(token: &str, method: &str, path: &str, payload: &Value, file: Option<&(&
     let (data, kind) = if payload.is_null() { (vec![], String::new()) } else { discord::body(payload, &files) };
     let mut tries = 0;
     loop {
-        let mut r = net::AGENT.request(method, &format!("{API}{path}")).set("User-Agent", "DiscordBot (LacusMakro, 0.0.5)");
+        let mut r = net::AGENT.request(method, &format!("{API}{path}")).set("User-Agent", concat!("DiscordBot (LacusMakro, ", env!("CARGO_PKG_VERSION"), ")"));
         if !token.is_empty() {
             r = r.set("Authorization", &format!("Bot {token}"));
         }

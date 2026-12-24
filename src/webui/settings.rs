@@ -223,6 +223,7 @@ pub static SETTINGS: LazyLock<Vec<Spec>> = LazyLock::new(|| {
         // the page itself
         s("setup_done", Bool),
         s("ui_motion", Bool),
+        s("auto_update", Bool),
         s("ui_open", Json(folds)),
         // macro and core
         s("anti_afk", Bool),

@@ -1,6 +1,6 @@
 [package]
 name = "lacus-makro"
-version = "0.0.5"
+version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-only"
 description = "Lacus Makro: a light macro for the Roblox game Sol's RNG, a Rust fork of MMacro"

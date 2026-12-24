@@ -5,6 +5,7 @@
 //! posts and biome modes.
 use crate::biomes::{self, base, pretty, utc_now};
 use crate::util::{civil, mono, sleep, Af64};
+use crate::update::REPO;
 use crate::{cfg, net};
 use parking_lot::Mutex;
 use serde_json::{json, Map, Value};
@@ -108,15 +109,14 @@ impl Post {
     }
     fn embed(&self) -> Value {
         let mut e = json!({
-            "author": {"name": format!("{NAME} {VERSION} · {}", self.area), "icon_url": "attachment://logo.png"},
+            "author": {"name": format!("{NAME} {VERSION} · {}", self.area), "icon_url": "attachment://logo.png", "url": REPO},
             "title": cut(&self.title, 256),
             "color": self.colour,
             "timestamp": timestamp(),
             "footer": {"text": format!("{NAME} {VERSION}")},
         });
-        if !self.text.is_empty() {
-            e["description"] = cut(&self.text, 4000).into();
-        }
+        let gap = if self.text.is_empty() { "" } else { "\n\n" };
+        e["description"] = format!("{}{gap}[{NAME} on GitHub]({REPO})", cut(&self.text, 3900)).into();
         if !self.fields.is_empty() {
             let row = |f: &Field| json!({"name": cut(&f.0, 256), "value": if f.1.is_empty() { "-".into() } else { cut(&f.1, 1024) }, "inline": f.2});
             e["fields"] = self.fields.iter().take(25).map(row).collect::<Vec<_>>().into();
@@ -368,7 +368,7 @@ pub fn body(payload: &Value, files: &[(&'static str, Arc<Vec<u8>>)]) -> (Vec<u8>
     )
     .into_bytes();
     for (i, (name, data)) in files.iter().enumerate() {
-        let kind = if name.ends_with(".jpg") { "image/jpeg" } else if name.ends_with(".png") { "image/png" } else { "text/plain" };
+        let kind = if name.ends_with(".zip") { "application/zip" } else if name.ends_with(".jpg") { "image/jpeg" } else if name.ends_with(".png") { "image/png" } else { "text/plain" };
         out.extend(
             format!("--{b}\r\nContent-Disposition: form-data; name=\"files[{i}]\"; filename=\"{name}\"\r\nContent-Type: {kind}\r\n\r\n")
                 .into_bytes(),
@@ -456,9 +456,16 @@ pub fn test(url: &str, done: Done) {
     Post::new(format!("Test from {NAME}"), "Your webhook works", GOOD, "Macro").to(url, "", done);
 }
 
+/// A bug report to the maker's webhook. Nothing in it can ping anyone.
+pub fn report(url: &str, text: &str, zip: Vec<u8>, done: Done) {
+    let e = Post::new("Bug report", text, BAD, "Bug report").embed();
+    let files = vec![("logo.png", Arc::new(LOGO.to_vec())), ("bug-report.zip", Arc::new(zip))];
+    send(url, json!({"username": NAME, "embeds": [e], "allowed_mentions": {"parse": []}}), files, done);
+}
+
 /// A plain text line to one webhook.
 pub fn text(url: &str, line: &str) {
-    send(url, json!({"username": NAME, "content": line}), vec![], on_fail("report", "Report"));
+    send(url, json!({"username": NAME, "content": format!("{line}\n[{NAME} on GitHub](<{REPO}>)")}), vec![], on_fail("report", "Report"));
 }
 
 /// How many accounts, servers, biomes and merchants the last hour had, to the report webhook or else the main one.
@@ -565,4 +572,18 @@ pub fn shot(mut p: Post, ping: &str) {
     p.ping = mention(ping);
     p.shot = crate::game::shot_png().map(Arc::new);
     p.send();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_message_links_github() {
+        for t in ["", "Found it", &"x".repeat(9000)] {
+            let e = Post::new("Biome", t, GOOD, "Biome").embed();
+            let d = e["description"].as_str().unwrap();
+            assert!(d.ends_with(&format!("({REPO})")) && d.chars().count() <= 4096);
+        }
+    }
 }

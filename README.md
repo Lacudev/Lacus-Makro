@@ -27,10 +27,11 @@ A fork of <a href="https://github.com/ManasAarohi1/MMacro">MMacro</a> by Manas. 
 - **New accounts page** that reads the open windows. The old manager with `.ROBLOSECURITY` cookies is kept as
   "Legacy accounts" and is off by default: whoever gets such a cookie is in the account without a password
 - **Several webhooks** at once
-- **Bug reports stay on your PC** as a zip, nothing is sent
+- **Updates itself** from this repository, never while the macro runs. Can be turned off
+- **Bug reports** are only sent when you press Send. Links, passwords, webhooks and account names are taken out first
 - New look with an anime opening and a quick setup
 
-Not included: Background mode, the auto updater, the live aura list, and the browser sign-in for legacy accounts.
+Not included: Background mode, the live aura list, and the browser sign-in for legacy accounts.
 Clips are `.avi`, which Discord does not play in the chat.
 
 ## Install
@@ -52,7 +53,8 @@ With [Rust](https://rustup.rs) and the Visual Studio Build Tools (C++):
 cargo build --release
 ```
 
-The exe is then in `target\release\LacusMakro.exe`.
+The exe is then in `target\release\LacusMakro.exe`. A build of your own saves bug reports on the PC instead of sending them,
+unless you put a Discord webhook link into `bug_webhook.txt` next to the project folder.
 
 ## Where things are kept
 
@@ -61,7 +63,7 @@ Settings of MMacro are taken over on the first start.
 
 ## Credits
 
-**Lacudev** (developer), **Feffen94** (tester).
+**Lacudev** (developer), **Feffen94** and **möwin** (testers).
 
 Built on MMacro by **Manas**, with fishing logic by **@criticize.** (Coteab) and the legacy account parts by
 **Cresqnt** and **Jirach1** (M.J.JARAM). Lacus Makro is not made or supported by them.

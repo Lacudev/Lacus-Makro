@@ -252,6 +252,18 @@ fn grid_lines() -> Vec<Text> {
     g
 }
 
+/// The texts that can name the picked item: its name's own spot, else everything left of the Buy grid.
+fn picked_names() -> Vec<String> {
+    let name = text(PRODUCT_NAME);
+    if item_named(&name).is_some() {
+        return vec![name];
+    }
+    let (Some(n), Some(g)) = (points::get(PRODUCT_NAME), points::get(BUY_GRID)) else { return vec![name] };
+    let img = game::grab((n.0, g.1, n.2.min(g.0), g.3));
+    let k = if img.h < 900 { 2 } else { 1 };
+    ocr::read(&img.zoom(k)).into_iter().map(|l| shop_text(&l.text)).filter(|t| !t.is_empty()).collect()
+}
+
 fn saw_points(v: Option<f64>) {
     if v.is_some() {
         KNOWN.lock().points = v;
@@ -1449,12 +1461,12 @@ fn buy_steps(halt: Halt, item: &str, amount: Option<i64>, say: Say) -> R<Got> {
         return zero("sold_out", false);
     }
     let (mut picked, mut seen) = (false, String::new());
-    for _ in 0..2 {
-        // retry a lost click
-        if halt() || !input::click(x as i32, y as i32, false) {
+    // the name, then the picture above it: a click can get lost, or the name may not take one
+    for up in [0.0, 0.2, 0.4] {
+        if halt() || !input::click(x as i32, (y - up * h) as i32, false) {
             return Ok(Got::No);
         }
-        let named = || is_item(&text(PRODUCT_NAME), &want);
+        let named = || picked_names().iter().any(|n| is_item(n, &want));
         match until(&named, 1.5, halt) {
             None => return Ok(Got::No),
             Some(p) => picked = p,
@@ -1462,10 +1474,11 @@ fn buy_steps(halt: Halt, item: &str, amount: Option<i64>, say: Say) -> R<Got> {
         if picked {
             break;
         }
-        seen = text(PRODUCT_NAME);
+        seen = picked_names().join(",");
     }
     if !picked {
-        say(&format!("WARN buy_pick_failed item=\"{item}\" read=\"{seen}\""));
+        say(&format!("WARN buy_pick_failed item=\"{item}\" read=\"{seen}\" at={x:.0},{y:.0}"));
+        game::screenshot("fishing_shop_missed.png");
         shut(halt, false);
         return Ok(Got::No);
     }

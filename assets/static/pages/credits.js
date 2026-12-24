@@ -28,7 +28,7 @@ export default {
     let c;
     try { c = await api.do('credits'); } catch (e) { box.append(h('p', { class: 'empty', text: 'Could not load the credits: ' + e.message })); return; }
     box.append(big(c.maker),
-      h('section', {}, h('h2', { class: 'cr-part', text: 'Tester' }), h('div', { class: 'cr-row' }, c.testers.map(tester))),
+      h('section', {}, h('h2', { class: 'cr-part', text: 'Testers' }), h('div', { class: 'cr-row' }, c.testers.map(tester))),
       h('section', {}, h('h2', { class: 'cr-part', text: 'Built on MMacro' }), h('div', { class: 'cr-row' }, c.original.map(small)),
         h('p', { class: 'hp cr-note' }, 'A changed version of MMacro, rewritten in Rust. Free software under the GNU GPL 3.0, the Legacy account parts under the GNU AGPL 3.0. ',
           h('button', { class: 'cr-link', type: 'button', text: 'The original on GitHub', onclick: () => link('original') }))));

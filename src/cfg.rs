@@ -21,6 +21,7 @@ pub static DEFAULTS: LazyLock<Map<String, Value>> = LazyLock::new(|| {
         "webhooks": [], // more webhooks: [{name, url, on, kinds, accounts, modes, roles}]
         "setup_done": false, // the first start's opening and quick setup were seen
         "ui_motion": true,
+        "auto_update": true,
         "ui_open": {}, // which sections of the pages are folded out
         "cooldown_seconds": 300,
         "auto_items": false,

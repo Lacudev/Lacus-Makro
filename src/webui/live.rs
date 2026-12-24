@@ -47,7 +47,7 @@ pub fn of(page: Option<&str>) -> Value {
     }
     if is(&["report"]) {
         let r = REPORT.lock();
-        add(&mut out, json!({"report": {"state": r.0, "text": r.1}}));
+        add(&mut out, json!({"report": {"state": r.0, "text": r.1, "online": crate::bugreport::online()}}));
     }
     if is(&["accounts"]) {
         app::ACCOUNTS_SEEN.set(mono());
@@ -224,6 +224,7 @@ fn macro_page() -> Value {
         "clip_big": clipper::HEIGHTS.iter().filter(|h| h.1 > 1080).map(|h| h.0).collect::<Vec<_>>(),
         "equip_hint": hint,
         "equip_bad": bad,
+        "update": crate::update::status(),
     })
 }
 

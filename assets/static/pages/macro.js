@@ -148,6 +148,10 @@ export default {
       row('PC speed', 'Normal is 1.0x, Fast 1.4x. Slide left if your PC lags: slower mouse, longer waits. ' +
         'Past Fast only the mouse gets quicker', speedRow()));
 
+    el.upd = h('span', { class: 'hp', 'aria-live': 'polite' });
+    const updates = card({ title: 'Updates' },
+      toggle('auto_update', 'Update by itself', 'Looks for a new version on GitHub, installs it and opens again. Never while the macro runs'),
+      row('New version', el.upd, button('Check now', 'update.check'), button('GitHub', 'open_link', { args: { to: 'github' } })));
     const look = card({ title: 'Look and first start' },
       toggle('ui_motion', 'Animations', 'Turn off on a weak PC. They already rest while the macro runs'),
       row('Quick setup', 'Server link, webhook and what it should do, step by step',
@@ -155,11 +159,13 @@ export default {
         button('Play the opening', async () => (await import('../intro.js')).again(true))),
       row('Settings folder', 'Your settings have their own folder in AppData', button('Open folder', 'open_folder', { args: { what: 'settings' } })));
 
-    root.append(stay, auras, more, profiles(), look);
+    root.append(stay, auras, more, profiles(), updates, look);
   },
 
   tick(s) {
     const L = s.live;
+    const news = L.update?.text || (s.settings.auto_update ? 'Looked for when Lacus Makro opens' : '');
+    if (el.upd.textContent !== news) el.upd.textContent = news;
     const keys = L.clip_capturing ? 'press it now…' : s.settings.clip_keys || '';
     if (el.keys._was !== keys) {
       const fill = () => el.keys.replaceChildren(...(L.clip_capturing ? [keys]

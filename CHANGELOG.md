@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0
+
+- Updates itself from GitHub, never while the macro runs. Can be turned off under Macro and core > Updates
+- Every webhook message links to this project
+- Bug reports are sent to the maker when you press Send, with links, passwords, webhooks and account names taken out
+- möwin joined the testers
+- Fishing shop: picking an item to buy tries more spots and reads more of the window. If it still fails, a picture is kept next to the logs
+
 ## 0.0.5
 
 **Fixed**
