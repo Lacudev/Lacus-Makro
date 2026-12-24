@@ -1,0 +1,3 @@
+.rp-box { width: 100%; height: auto; min-height: 84px; padding: 8px 10px; margin-top: 8px; resize: vertical; font: inherit; line-height: 1.45; }
+.rp-what { margin: 4px 0 12px; }
+.rp-said:empty { display: none; }

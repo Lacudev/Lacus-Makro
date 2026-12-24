@@ -1,0 +1,48 @@
+@import url("macro.css");
+/* Accounts and Legacy accounts: lists, add form, servers. */
+/* one-of switch with a sliding thumb */
+.mm .sg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 2px; height: 30px;
+  border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
+.mm .sg-thumb { position: absolute; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / var(--n)); border-radius: 6px;
+  background: var(--raised); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); transition: transform .22s var(--ease); }
+.mm .sg-b { position: relative; z-index: 1; min-width: 56px; padding: 0 10px; border: 0; border-radius: 6px; background: none;
+  color: var(--dim); font-size: 13px; cursor: pointer; transition: color var(--fast); }
+.mm .sg-b:hover, .mm .sg-b[aria-pressed="true"] { color: var(--text); }
+
+.mm.acc .yes { background: var(--lime); color: var(--ink); border-color: transparent; }
+.mm.acc .yes:hover { background: #c9ff6e; }
+.mm .alts-card { padding-bottom: 12px; }
+.mm .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0 8px; }
+.mm .head .h { margin: 8px 0; }
+.mm .head .btns { margin-left: auto; }
+.mm .add { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; margin-bottom: 8px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--line); }
+.mm .add[hidden] { display: none; }
+.mm .add .hp { margin: 0; }
+.mm .add .note:empty { display: none; }
+.mm .add .btns { justify-content: flex-end; }
+.mm .alt { display: grid; grid-template-columns: 32px minmax(0, 160px) minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  min-height: 48px; border-top: 1px solid var(--line-soft); font-size: 14px; }
+.mm .alt.no-pick { grid-template-columns: minmax(0, 160px) minmax(0, 1fr) auto; }
+.mm .alt:first-child { border-top: 0; }
+.mm .alt .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--fast); }
+.mm .alt.off .name { opacity: .5; }
+.mm .status { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; color: var(--dim);
+  white-space: pre; overflow: hidden; }
+.mm .srv { display: grid; grid-template-columns: 88px minmax(0, 200px) minmax(0, 1fr); align-items: center; gap: 12px;
+  height: 40px; border-top: 1px solid var(--line-soft); font-size: 13.5px; }
+.mm .srv:first-child { border-top: 0; }
+.mm .srv .id { font-size: 12.5px; color: var(--dim); }
+.mm .srv .biome { display: inline-flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+.mm .srv .who { color: var(--dim); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm .srv.two { grid-template-columns: 88px minmax(0, 1fr); }
+.mm .srv.two .who { color: var(--text); white-space: pre; }
+.mm .seen { margin-top: 8px; }
+@container (max-width: 620px) {
+  .mm .alt { grid-template-columns: 32px minmax(0, 1fr) auto; }
+  .mm .alt .status { grid-column: 2 / 4; grid-row: 2; padding-bottom: 8px; }
+  .mm .alt.no-pick { grid-template-columns: minmax(0, 1fr) auto; }
+  .mm .alt.no-pick .status { grid-column: 1 / 3; }
+  .mm .srv { grid-template-columns: 72px minmax(0, 1fr); height: auto; padding: 8px 0; }
+  .mm .srv .who { grid-column: 2; }
+}

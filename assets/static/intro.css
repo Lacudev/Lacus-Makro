@@ -1,0 +1,60 @@
+/* The opening and the quick setup (intro.js) */
+.op { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #000; color: var(--text); --u: min(88vh, 72vw); }
+.op-canvas, .op-flash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.op-flash { background: #f4ffe4; opacity: 0; }
+.op-stage { position: absolute; left: 50%; top: 50%; width: var(--u); height: var(--u); margin: calc(var(--u) / -2) 0 0 calc(var(--u) / -2); }
+.op-svg, .op-full { position: absolute; inset: 0; width: 100%; height: 100%; }
+.op-full { opacity: 0; mask-image: radial-gradient(closest-side, #000 82%, transparent 100%); }
+.op-pc { position: absolute; opacity: 0; }
+.op-line path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.op-stage .star { opacity: 0; color: #f0ffda; }
+.op-bar { position: absolute; left: 0; right: 0; height: 7vh; background: #000; border: 0 solid var(--lime); transition: transform .5s var(--ease); }
+.op-bar.top { top: 0; transform: translateY(-110%); border-bottom-width: 3px; }
+.op-bar.low { bottom: 0; transform: translateY(110%); border-top-width: 3px; }
+.op.go .op-bar { transform: none; }
+.op.still .op-bar, .op.setup .op-bar.top { transform: translateY(-110%); }
+.op.still .op-bar.low, .op.setup .op-bar.low { transform: translateY(110%); }
+.op-kana { position: absolute; inset: 0; display: grid; align-content: space-between; justify-items: center; }
+.op-kana span { font: 900 44vh/1 "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif; white-space: nowrap; color: var(--lime); opacity: 0; }
+.op-skip { position: absolute; right: 24px; bottom: calc(7vh + 18px); }
+
+/* the logo steps aside for the setup */
+.op.setup .op-stage { transform: translateX(-27vw) scale(.6); transition: transform .8s var(--ease); }
+.qs { position: absolute; right: 0; top: 0; bottom: 0; width: 56%; display: flex; flex-direction: column; gap: 12px; padding: 32px 44px 28px 64px;
+  background: var(--card); clip-path: polygon(38px 0, 100% 0, 100% 100%, 0 100%); animation: qs-in .6s var(--ease) both; }
+@keyframes qs-in { from { transform: translateX(100%); } }
+.qs-top { display: flex; align-items: center; }
+.qs-leave { margin-left: auto; }
+.qs-dots { display: flex; gap: 14px; padding-left: 4px; }
+.qs-dot { width: 15px; height: 15px; padding: 0; border: 2px solid var(--muted); background: none; transform: rotate(45deg); cursor: pointer; transition: transform .3s var(--pop), background-color .2s, border-color .2s; }
+.qs-dot.was { border-color: var(--deep); background: var(--deep); }
+.qs-dot.on { border-color: var(--lime); background: var(--lime); transform: rotate(45deg) scale(1.3); }
+.qs-h { margin: 14px 0 0; font: italic 800 34px/1.1 var(--display); letter-spacing: -.02em; }
+.qs-sub { margin: 0; font-size: 14.5px; }
+.qs-body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 14px; padding: 8px 4px 4px; }
+.qs-body > * { flex: none; }
+.qs-f { display: grid; gap: 6px; }
+.qs-l { font-size: 13.5px; font-weight: 600; }
+.qs-c { display: flex; gap: 8px; }
+.qs-c > .in { flex: 1; height: 38px; }
+.qs-c > .b2 { height: 38px; }
+.qs-c .dc-line { display: flex; flex: 1; gap: 8px; min-width: 0; }
+.qs-c .dc-line .in { height: 38px; }
+.qs-c .dc-line .in:nth-child(2) { flex: 1; }
+.qs-c .dc-line .b2 { height: 38px; background: var(--raised); }
+.qs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.qs-t { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+  transition: border-color var(--fast); }
+.qs-t:hover { border-color: var(--line-strong); }
+.qs-t:has(.sw:checked) { border-color: rgba(163, 255, 46, .55); }
+.qs-t > span { flex: 1; min-width: 0; }
+.qs-t b { display: block; font-weight: 600; font-size: 13.5px; }
+.qs-t span span { font-size: 12.5px; color: var(--muted); }
+.qs-more { padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; }
+.qs-more summary { cursor: pointer; font-size: 13.5px; font-weight: 600; }
+.qs-more > div { margin-top: 12px; }
+.qs-fact { margin: 0; font-size: 13.5px; color: var(--good); }
+.qs-fact.bad { color: #ffcf5c; }
+.qs-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
+.qs-foot .b1 { min-width: 150px; }
+@media (max-width: 1000px) { .qs { width: 64%; padding-right: 28px; } .op.setup .op-stage { transform: translateX(-31vw) scale(.5); } }

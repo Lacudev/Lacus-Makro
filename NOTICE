@@ -1,0 +1,35 @@
+Lacus Makro 0.0.5 by Lacudev, tested by Feffen94.
+
+Lacus Makro is a modified version of MMacro by Manas (https://github.com/ManasAarohi1/MMacro).
+It is not made, supported or endorsed by the makers of MMacro. Changed in December 2026:
+
+  - rewritten from Python to Rust
+  - new account manager that finds the open Roblox windows by itself; MMacro's own one is kept as "Legacy accounts"
+  - several webhooks at the same time
+  - Background mode, the auto updater, the browser sign-in and the live aura list are left out
+  - bug reports are saved on the PC instead of being sent
+  - new look, opening, quick setup, name, version, logo and credits
+
+MMacro and Lacus Makro are under the GNU General Public License v3.0 (LICENSE).
+Fishing logic of MMacro from Coteab, by @criticize.
+
+The digit shapes in assets/digits.png are drawn from the font Sarpanch by Indian Type Foundry,
+under the SIL Open Font License 1.1 (https://openfontlicense.org).
+
+The Legacy accounts and the log scanning are ported from M.J.JARAM (https://github.com/ManasAarohi1/M.J.JARAM),
+by Jirach1, Cresqnt and Manas, under the GNU Affero General Public License v3.0
+(LICENSES/AGPL-3.0.md). These files keep that licence:
+
+  src/legacy/accounts.rs
+  src/legacy/actions.rs
+  src/legacy/admin.rs
+  src/legacy/launch.rs
+  src/legacy/limit.rs
+  src/legacy/sol.rs
+  src/legacy/tools.rs
+  src/legacy/web.rs
+  src/legacy/windows.rs
+  src/scope.rs
+
+Under section 13 of the GNU GPL v3 and the GNU AGPL v3, those files can be combined with the rest of
+Lacus Makro; they stay under the AGPL v3, including its section 13 (offering the source to network users).

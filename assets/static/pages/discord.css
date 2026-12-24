@@ -1,0 +1,19 @@
+@import url("accounts.css");
+.dc-cd .h { margin: 0; }
+.dc-sub { margin: 4px 0 0; }
+.dc-lb { display: block; font-size: 13px; color: var(--dim); margin: 16px 0 8px; }
+.dc-line { display: flex; gap: 8px; }
+.dc-line .in { flex: 1; height: 36px; padding: 0 12px; }
+.dc-line .b2 { height: 36px; padding: 0 14px; }
+.dc-eye { min-width: 64px; justify-content: center; }
+.dc-hp { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+.dc-st { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--dim); }
+.dc-st[hidden] { display: none; }
+.dc-st[data-state="bad"] span:last-child { color: var(--text); }
+.dc-st[data-state="sending"] .dt { animation: pulse 1.2s ease-in-out infinite; }
+.mm .hook-row { grid-template-columns: 32px minmax(0, 120px) minmax(0, 1fr) auto; }
+.mm .hook-row .status { text-overflow: ellipsis; }
+.dc-more { margin-top: 20px; padding-top: 4px; border-top: 1px solid var(--line-soft); }
+.dc-add .yes { background: var(--lime); color: var(--ink); border-color: transparent; }
+.dc-add .yes:hover { background: #c9ff6e; }
+@container (max-width: 560px) { .dc-add { flex-wrap: wrap; } }

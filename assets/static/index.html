@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacus Makro</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <nav class="side" aria-label="Sections">
+    <div class="brand">
+      <img src="img/brand.png" width="34" height="34" alt="">
+      <b>Lacus <em>Makro</em></b><span class="n" id="version"></span>
+    </div>
+    <div class="nav" id="nav"><div class="pill" id="pill" aria-hidden="true"></div></div>
+    <div class="side-foot">
+      <button class="b1" id="go" type="button">Start<kbd class="kc">F1</kbd></button>
+      <div class="keys"><kbd>F1</kbd><span>start</span><kbd>F2</kbd><span>stop</span></div>
+    </div>
+  </nav>
+  <main class="main" id="main">
+    <header class="page-head">
+      <div><h1 id="title">Lacus Makro</h1><p id="sub"></p></div>
+      <div class="head-extra" id="head-extra"></div>
+    </header>
+    <div id="pages"></div>
+  </main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>

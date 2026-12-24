@@ -1,0 +1,22 @@
+.cr { padding: 28px !important; display: grid; gap: 28px; }
+.cr section { min-width: 0; }
+.cr-name { margin: 0; font: italic 800 17px/1.2 var(--display); }
+.cr-hero { display: flex; align-items: center; gap: 28px; }
+.cr-hero .cr-name { font-size: 40px; letter-spacing: -.02em; color: var(--lime); }
+.cr-what { margin: 6px 0 0; font-size: 15px; color: var(--dim); }
+.cr-pic { position: relative; flex: none; cursor: pointer; transition: transform .3s var(--pop); }
+.cr-pic:hover { transform: rotate(-3deg) scale(1.04); }
+.cr-pic img { display: block; border-radius: 18px; border: 3px solid var(--lime); }
+.cr-part { margin: 0 0 12px; font: 600 14px var(--ui); color: var(--dim); }
+.cr-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.cr-tester { display: flex; align-items: center; gap: 14px; padding: 8px 22px 8px 8px; border-radius: 12px; background: var(--raised); }
+.cr-tester img { border-radius: 8px; }
+.cr-small { display: flex; align-items: center; gap: 10px; flex: 1 1 200px; min-width: 0; padding: 8px 12px 8px 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--text); font: 13px/1.35 var(--ui); text-align: left; }
+button.cr-small { cursor: pointer; transition: border-color var(--fast); }
+button.cr-small:hover { border-color: var(--line-strong); }
+.cr-small img { border-radius: 7px; flex: none; object-fit: cover; }
+.cr-small b { display: block; font-weight: 600; }
+.cr-small span span { color: var(--muted); font-size: 12px; }
+.cr-note { margin-top: 14px; font-size: 12.5px; color: var(--muted); }
+.cr-link { padding: 0; border: 0; background: none; color: var(--lime); font-size: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

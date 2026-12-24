@@ -1,0 +1,37 @@
+/* Macro and core. The shared bits (.below, .line, .note, dialog.mm-ask) are also pulled in by accounts.css. */
+.mm .sub.below { flex-direction: column; align-items: flex-start; gap: 8px; }
+.mm .sub.below[hidden] { display: none; }
+.mm .line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.mm .grp { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.mm label.grp { cursor: pointer; }
+.mm .note { font-size: 12.5px; color: var(--muted); }
+.mm .note.bad { color: var(--bad); }
+.mm .rw .sw { align-self: center; }
+.mm .rw.top > .sw, .mm .rw.top > .b2 { margin-top: 2px; align-self: flex-start; }
+.mm .rw.top:has(> .t > .below[hidden]) { align-items: center; }
+.mm .rw.top:has(> .t > .below[hidden]) > * { margin-top: 0; align-self: center; }
+
+.mm .keys-b { gap: 4px; padding: 0 8px; min-width: 96px; justify-content: center; font-weight: 400; }
+.mm .keys-b .kc { font-size: 11.5px; }
+
+/* PC speed */
+.mm .slide { position: relative; width: min(360px, 100%); padding-bottom: 18px; }
+.mm .range { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 18px; margin: 0; background: none; cursor: pointer; }
+.mm .range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--lime) calc(var(--k, 0) * 100%), var(--track) 0); }
+.mm .range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 7px;
+  background: var(--lime); border: 0; box-shadow: 0 0 0 3px var(--card); transition: transform .15s var(--ease); }
+.mm .range:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.mm .range:active::-webkit-slider-thumb { transform: scale(.9); }
+.mm .marks { position: absolute; left: 0; right: 0; top: 20px; height: 14px; pointer-events: none; }
+.mm .mk { position: absolute; left: calc(var(--at) * (100% - 14px) + 7px); top: 0; width: 1px; height: 5px; background: var(--line-strong);
+  transform: translateX(-50%); }
+.mm .mk.named { width: auto; height: auto; background: none; font-size: 11.5px; color: var(--muted); top: 1px; }
+.mm .mk.named:first-child { transform: translateX(-7px); }
+.mm .mk.named:last-child { transform: translateX(calc(-100% + 7px)); }
+.mm .speed { min-width: 52px; height: 26px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; background: var(--bg); border: 1px solid var(--line); color: var(--text); font-size: 12.5px;
+  align-self: flex-start; }
+.mm .speed.roll { display: inline-flex; }
+
+/* dialog from ask() */
